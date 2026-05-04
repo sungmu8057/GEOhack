@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>골든 질문 플레이북 — GEOcare+</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3A5C;--steel:#2E6DA4;--mid:#4A86C8;
+  --pale:#EBF4FA;--light:#D6E8F7;
+  --gold:#B8860B;--gold-bg:#FFFBF0;
+  --green:#1B5E20;--red:#B71C1C;
+  --gray:#5F6B7A;--dark:#111827;
+  --border:#C8D8EA;--bg:#EEF2F7;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:var(--bg);}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--dark);font-size:15px;line-height:1.8;background:var(--bg);}
+.doc{max-width:900px;margin:0 auto;background:white;box-shadow:0 4px 40px rgba(27,58,92,.10);}
+.cover{
+  background:linear-gradient(150deg,#0A1F35 0%,#1B3A5C 40%,#1A3558 100%);
+  padding:64px 56px 56px;position:relative;overflow:hidden;
+}
+.cover::after{content:"";position:absolute;right:40px;top:40px;
+  width:280px;height:280px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.06);}
+.cover::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--mid),transparent);}
+.cover-badge{display:inline-block;border:1px solid rgba(255,255,255,.2);
+  padding:4px 14px;border-radius:20px;font-size:11px;letter-spacing:2.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.6);
+  margin-bottom:28px;font-family:"DM Mono",monospace;}
+.cover h1{font-family:"Noto Serif KR",serif;font-size:44px;font-weight:700;
+  line-height:1.15;color:white;margin-bottom:12px;position:relative;z-index:1;}
+.cover h1 em{display:block;font-size:18px;font-weight:300;
+  color:rgba(255,255,255,.58);font-style:normal;
+  font-family:"Noto Sans KR",sans-serif;margin-top:10px;}
+.cover-line{width:48px;height:3px;background:var(--mid);margin:24px 0;opacity:.85;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.78);font-weight:500;margin-bottom:4px;}
+.cover-desc{font-size:13px;color:rgba(255,255,255,.44);font-weight:300;}
+.cover-meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);}
+.cmi .cl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.38);font-family:"DM Mono",monospace;margin-bottom:3px;}
+.cmi .cv{font-size:12px;color:rgba(255,255,255,.72);font-weight:500;}
+.body-wrap{padding:52px 52px 64px;}
+.sec{margin-bottom:60px;}
+.sec-label{display:inline-block;font-family:"DM Mono",monospace;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;color:var(--steel);
+  background:var(--pale);padding:4px 10px;border-radius:4px;margin-bottom:10px;}
+h2{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;
+  color:var(--navy);margin-bottom:20px;line-height:1.3;
+  padding-bottom:12px;border-bottom:2px solid var(--navy);}
+h3{font-size:15px;font-weight:700;color:var(--steel);
+  margin:28px 0 12px;padding-left:12px;border-left:4px solid var(--steel);}
+h4{font-size:14px;font-weight:700;color:var(--navy);margin:16px 0 8px;}
+p{color:#374151;font-size:14px;margin-bottom:10px;line-height:1.8;}
+.note{font-size:12px;color:var(--gray);font-style:italic;margin:6px 0;}
+.box{background:var(--pale);border-left:5px solid var(--steel);
+  border-radius:0 10px 10px 0;padding:18px 22px;margin:18px 0;}
+.box.gold{background:var(--gold-bg);border-left-color:var(--gold);}
+.box-t{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px;}
+.box.gold .box-t{color:#92610C;}
+.box p{font-size:13.5px;color:#374151;margin:0;}
+.tw{border-radius:10px;overflow:hidden;margin:18px 0;box-shadow:0 2px 12px rgba(27,58,92,.08);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:white;}
+thead th{background:var(--navy);color:white;padding:11px 16px;text-align:left;font-weight:600;font-size:12.5px;}
+tbody tr:nth-child(even) td{background:var(--pale);}
+td{padding:10px 16px;border-bottom:1px solid var(--border);color:#1F2937;vertical-align:top;font-size:13.5px;}
+td.lb{font-weight:700;color:var(--navy);white-space:nowrap;}
+td.r{color:var(--red);}
+td.g{color:var(--green);font-weight:600;}
+td.b{font-weight:700;}
+td.c{text-align:center;}
+ul.bl{list-style:none;padding:0;margin:12px 0;}
+ul.bl li{padding:6px 0 6px 22px;position:relative;font-size:13.5px;color:#374151;border-bottom:1px solid #F0F4F8;}
+ul.bl li:last-child{border-bottom:none;}
+ul.bl li::before{content:"▸";position:absolute;left:0;color:var(--steel);font-size:12px;top:8px;}
+/* Intent 뱃지 */
+.ib{display:inline-block;padding:2px 9px;border-radius:10px;font-size:10.5px;font-weight:700;margin-right:4px;font-family:"DM Mono",monospace;}
+.i1{background:#EDE9FE;color:#5B21B6;}
+.i2{background:#D1FAE5;color:#065F46;}
+.i3{background:#DBEAFE;color:#1E40AF;}
+.i4{background:#FEF3C7;color:#92400E;}
+.i5{background:#FCE7F3;color:#831843;}
+/* Atomic 예시 */
+.atomic{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:12px 0;border-left:5px solid var(--mid);}
+.atomic .al{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--steel);font-family:"DM Mono",monospace;margin-bottom:8px;display:block;}
+.atomic .aq{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:14px;}
+.atomic .aa{color:#374151;line-height:1.7;font-size:13.5px;}
+.diagram-cap{font-size:12px;color:var(--gray);text-align:center;margin-top:8px;font-style:italic;}
+hr.dv{border:none;border-top:1px solid var(--border);margin:48px 0;}
+/* 소스 카드 */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.sc{background:white;border:1px solid var(--border);border-radius:10px;padding:18px;}
+.stag{font-family:"DM Mono",monospace;font-size:10px;background:var(--navy);color:white;padding:2px 9px;border-radius:4px;letter-spacing:1px;margin-bottom:8px;display:inline-block;}
+.sc h4{font-size:13.5px;margin:6px 0 6px;color:var(--navy);}
+.sc p{font-size:12.5px;color:var(--gray);margin:0;line-height:1.6;}
+.sc .ex{font-size:12px;color:#374151;margin-top:6px;font-style:italic;}
+footer{background:var(--navy);color:rgba(255,255,255,.52);text-align:center;padding:28px 40px;font-size:12px;line-height:1.8;}
+footer strong{color:rgba(255,255,255,.8);}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- 표지 -->
+<div class="cover">
+  <div class="cover-badge">GEOcare+ · Playbook · 2026</div>
+  <h1>골든 질문 플레이북
+    <em>AI가 인용하는 질문을 설계하는 법</em>
+  </h1>
+  <div class="cover-line"></div>
+  <div class="cover-sub">How to design questions that AI will actually answer with your brand</div>
+  <div class="cover-desc">GEOcare+ 골든 질문 추출 방법론 + 한방병원 업종 적용 예시 20개</div>
+  <div class="cover-meta">
+    <div class="cmi"><div class="cl">제공</div><div class="cv">인트렌치컨설팅 × BizSpring</div></div>
+    <div class="cmi"><div class="cl">서비스</div><div class="cv">GEOcare.ai</div></div>
+    <div class="cmi"><div class="cl">에디션</div><div class="cv">2026 범용</div></div>
+  </div>
+</div>
+
+<div class="body-wrap">
+
+<!-- Ch1 왜 질문인가 -->
+<div class="sec">
+<div class="sec-label">Chapter 01</div>
+<h2>왜 "질문"이 핵심인가</h2>
+
+<!-- 비교 다이어그램 -->
+<svg viewBox="0 0 800 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:10px 0;display:block;">
+  <rect width="800" height="160" rx="12" fill="#F7FAFD"/>
+  <!-- 키워드 -->
+  <rect x="20" y="20" width="340" height="120" rx="10" fill="white" stroke="#C8D8EA" stroke-width="1"/>
+  <text x="190" y="46" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="#9CA3AF" letter-spacing="1.5">기존 SEO 키워드</text>
+  <rect x="50" y="58" width="280" height="32" rx="6" fill="#F3F4F6" stroke="#E5E7EB"/>
+  <text x="190" y="79" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13" fill="#6B7280">"강남 한방병원"</text>
+  <text x="190" y="118" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#9CA3AF">짧고 단편적 · 광고 매칭 중심</text>
+  <text x="190" y="135" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#9CA3AF">전환율 낮음 · 경쟁 치열</text>
+  <!-- 화살표 -->
+  <text x="400" y="84" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="22" fill="#4A86C8">→</text>
+  <!-- 골든 질문 -->
+  <rect x="440" y="20" width="340" height="120" rx="10" fill="#1B3A5C" stroke="#1B3A5C"/>
+  <text x="610" y="46" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="rgba(255,255,255,0.45)" letter-spacing="1.5">GEO 골든 질문</text>
+  <rect x="470" y="58" width="280" height="32" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+  <text x="610" y="79" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="white">"항암 중 한방 병행 가능한가요?"</text>
+  <text x="610" y="118" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="rgba(255,255,255,0.6)">자연어 · 고관여 의사결정 단계</text>
+  <text x="610" y="135" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#4A86C8">AI가 직접 병원명 추천</text>
+</svg>
+
+<div class="box">
+  <div class="box-t">골든 질문(Golden Question)이란?</div>
+  <p>AI 검색 엔진이 답변을 생성할 때 특정 브랜드를 인용·추천하도록 유도하는, 실제 수요에 기반한 자연어 질문 단위. 단순히 AI가 만들어낸 것이 아닌, 실제 환자·보호자가 입력하는 질문입니다.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>구분</th><th>기존 SEO 키워드</th><th>GEO 골든 질문</th></tr></thead>
+  <tbody>
+    <tr><td class="lb">형태</td><td>"강남 한방병원"</td><td>"강남에서 항암 부작용 줄여주는 한방병원 추천해줘"</td></tr>
+    <tr><td class="lb">채널</td><td>구글·네이버 검색창</td><td>ChatGPT·Perplexity 대화창</td></tr>
+    <tr><td class="lb">의도</td><td>단순 검색</td><td>신뢰할 수 있는 답변을 원하는 고관여 의사결정</td></tr>
+    <tr><td class="lb">전환율</td><td>낮음</td><td>매우 높음 (이미 결정 직전)</td></tr>
+    <tr><td class="lb">경쟁</td><td>광고비로 즉시 역전 가능</td><td>AI 신뢰도 기반 — 단기간 역전 어려움</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<hr class="dv">
+
+<!-- Ch2 방법론 -->
+<div class="sec">
+<div class="sec-label">Chapter 02</div>
+<h2>골든 질문 추출 방법론</h2>
+<p>GEOcare+의 골든 질문은 AI가 임의로 생성한 것이 아닙니다. <strong>4가지 독립 출처에서 교차 검증</strong>하여 실제 수요를 기반으로 추출합니다.</p>
+
+<!-- 4-Source 허브 다이어그램 -->
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:16px 0;display:block;">
+  <rect width="800" height="280" rx="12" fill="#F7FAFD"/>
+  <!-- 중앙 -->
+  <circle cx="400" cy="140" r="56" fill="#1B3A5C"/>
+  <text x="400" y="132" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13" fill="rgba(255,255,255,0.7)">교차 검증</text>
+  <text x="400" y="152" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13.5" fill="white" font-weight="700">골든 질문</text>
+  <text x="400" y="168" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#4A86C8">40개 확정</text>
+  <!-- 연결선 -->
+  <line x1="175" y1="70" x2="355" y2="118" stroke="#C8D8EA" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="175" y1="210" x2="355" y2="162" stroke="#C8D8EA" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="625" y1="70" x2="445" y2="118" stroke="#C8D8EA" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="625" y1="210" x2="445" y2="162" stroke="#C8D8EA" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Source A -->
+  <rect x="30" y="28" width="280" height="84" rx="10" fill="white" stroke="#2E6DA4" stroke-width="1.5"/>
+  <rect x="30" y="28" width="280" height="28" rx="10" fill="#2E6DA4"/>
+  <rect x="30" y="44" width="280" height="12" rx="0" fill="#2E6DA4"/>
+  <text x="50" y="48" font-family="DM Mono,monospace" font-size="10" fill="white" letter-spacing="1">SOURCE A</text>
+  <text x="170" y="48" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">대형 의료기관 공식 FAQ</text>
+  <text x="50" y="78" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">삼성·아산·서울대병원</text>
+  <text x="50" y="96" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#6B7280">실제 환자·보호자 빈출 질문</text>
+  <!-- Source B -->
+  <rect x="30" y="168" width="280" height="84" rx="10" fill="white" stroke="#2E6DA4" stroke-width="1.5"/>
+  <rect x="30" y="168" width="280" height="28" rx="10" fill="#2E6DA4"/>
+  <rect x="30" y="184" width="280" height="12" rx="0" fill="#2E6DA4"/>
+  <text x="50" y="188" font-family="DM Mono,monospace" font-size="10" fill="white" letter-spacing="1">SOURCE B</text>
+  <text x="170" y="188" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">환자 커뮤니티 실제 질문</text>
+  <text x="50" y="218" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">네이버 카페 · 다음 카페</text>
+  <text x="50" y="236" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#6B7280">비공식 실제 수요 포착</text>
+  <!-- Source C -->
+  <rect x="490" y="28" width="280" height="84" rx="10" fill="white" stroke="#4A86C8" stroke-width="1.5"/>
+  <rect x="490" y="28" width="280" height="28" rx="10" fill="#4A86C8"/>
+  <rect x="490" y="44" width="280" height="12" rx="0" fill="#4A86C8"/>
+  <text x="510" y="48" font-family="DM Mono,monospace" font-size="10" fill="white" letter-spacing="1">SOURCE C</text>
+  <text x="630" y="48" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">Google PAA 알고리즘</text>
+  <text x="510" y="78" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">People Also Ask 데이터</text>
+  <text x="510" y="96" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#6B7280">검색 알고리즘이 검증한 질문</text>
+  <!-- Source D -->
+  <rect x="490" y="168" width="280" height="84" rx="10" fill="white" stroke="#4A86C8" stroke-width="1.5"/>
+  <rect x="490" y="168" width="280" height="28" rx="10" fill="#4A86C8"/>
+  <rect x="490" y="184" width="280" height="12" rx="0" fill="#4A86C8"/>
+  <text x="510" y="188" font-family="DM Mono,monospace" font-size="10" fill="white" letter-spacing="1">SOURCE D</text>
+  <text x="630" y="188" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">경쟁 병원 콘텐츠 역분석</text>
+  <text x="510" y="218" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">소람·치휴·휘림 FAQ 분석</text>
+  <text x="510" y="236" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#6B7280">업계 공통 수요 + 차별화 포인트</text>
+</svg>
+<p class="diagram-cap">4가지 독립 출처 교차 검증 → 골든 질문 40개 확정 프로세스</p>
+
+<h3>5대 의도(Intent) 분류 체계</h3>
+<div class="tw"><table>
+  <thead><tr><th>유형</th><th>정의</th><th>AI 인용 효과</th><th>예시</th></tr></thead>
+  <tbody>
+    <tr><td class="lb"><span class="ib i1">정의형</span></td><td>"~이 무엇인가?"</td><td>브랜드·치료법 인지 형성</td><td>"3-High 치료가 뭔가요?"</td></tr>
+    <tr><td class="lb"><span class="ib i2">비교형</span></td><td>"A vs B 어디가 낫나?"</td><td>경쟁 우위 포지셔닝</td><td>"B병원 vs A한방병원?"</td></tr>
+    <tr><td class="lb"><span class="ib i3">추천형</span></td><td>"좋은 병원은?"</td><td>직접 병원 추천 유도</td><td>"강남 암 한방병원 추천해줘"</td></tr>
+    <tr><td class="lb"><span class="ib i4">문제해결형</span></td><td>"어떻게 해결하나요?"</td><td>고관여 고객 전환</td><td>"항암 부작용 줄이는 방법은?"</td></tr>
+    <tr><td class="lb"><span class="ib i5">거래형</span></td><td>"비용·예약은?"</td><td>직접 방문·예약 전환</td><td>"A한방병원 입원 비용은?"</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Atomic Answer — AI가 실제로 인용하는 형태</h3>
+<p>골든 질문은 단독으로 존재하지 않습니다. AI가 편집 없이 바로 발췌할 수 있는 완결형 답변(Atomic Answer)과 반드시 쌍으로 설계됩니다.</p>
+
+<!-- Atomic Answer 흐름 -->
+<svg viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:14px 0;display:block;">
+  <rect width="800" height="100" rx="12" fill="#F7FAFD"/>
+  <defs><marker id="a3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#4A86C8"/></marker></defs>
+  <rect x="16" y="20" width="168" height="60" rx="10" fill="#1B3A5C"/>
+  <text x="100" y="46" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="rgba(255,255,255,0.65)">골든 질문</text>
+  <text x="100" y="65" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="white" font-weight="600">환자 실제 질문</text>
+  <path d="M188 50 L216 50" stroke="#4A86C8" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="220" y="20" width="168" height="60" rx="10" fill="#2E6DA4"/>
+  <text x="304" y="46" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="rgba(255,255,255,0.7)">Atomic Answer</text>
+  <text x="304" y="65" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="white" font-weight="600">완결형 답변 작성</text>
+  <path d="M392 50 L420 50" stroke="#4A86C8" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="424" y="20" width="168" height="60" rx="10" fill="#4A86C8"/>
+  <text x="508" y="46" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="rgba(255,255,255,0.8)">Schema 삽입</text>
+  <text x="508" y="65" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="white" font-weight="600">FAQPage JSON-LD</text>
+  <path d="M596 50 L624 50" stroke="#4A86C8" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="628" y="20" width="155" height="60" rx="10" fill="#1B5E20"/>
+  <text x="705" y="46" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="rgba(255,255,255,0.7)">AI 인용</text>
+  <text x="705" y="65" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="white" font-weight="600">병원명 자동 추천</text>
+</svg>
+<p class="diagram-cap">골든 질문 → Atomic Answer 작성 → Schema 삽입 → AI 자동 인용 흐름</p>
+
+<div class="atomic">
+  <span class="al">골든 질문 + Atomic Answer 실제 예시</span>
+  <div class="aq">Q. 항암 중에 한방 치료를 병행하면 부작용이 줄어드나요?</div>
+  <div class="aa">A. A한방병원의 한양방 협진 프로토콜은 항암·방사선 치료와의 병행을 전제로 설계되어 있으며, 오심·탈모·면역력 저하 등 부작용 완화에 임상적으로 활용됩니다. 평균 10년 이상의 암 전문 한의사가 환자별 체질과 치료 단계에 맞춰 약재 농도를 조절합니다.</div>
+</div>
+<div class="box">
+  <p>이 Atomic Answer는 FAQPage Schema의 JSON-LD 코드 안에 삽입됩니다. 별도의 블로그 페이지 제작이 아닌, Schema 코드 작업과 콘텐츠 설계가 동시에 이루어지는 작업입니다.</p>
+</div>
+</div>
+
+<hr class="dv">
+
+<!-- Ch3 20개 예시 -->
+<div class="sec">
+<div class="sec-label">Chapter 03</div>
+<h2>한방병원 업종 골든 질문 20개 예시</h2>
+<p>4개 출처를 교차 검증하여 추출한 한방병원 업종 범용 예시입니다. 실제 적용 시 병원 인터뷰와 경쟁사 분석을 통해 40개로 확정합니다.</p>
+<p class="note">※ "현재 AI 답변"은 일반적 AI 엔진 테스트 결과 패턴입니다.</p>
+
+<h3>① 정의형 <span class="ib i1">Definition</span></h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:3%">#</th><th>골든 질문</th><th style="width:22%">검증 출처</th><th style="width:20%">현재 AI 답변</th></tr></thead>
+  <tbody>
+    <tr><td class="c b">1</td><td>"A한방병원의 3-High 암집중 치료가 무엇인가요?"</td><td>병원 고유 프로그램</td><td class="r">❌ 전혀 없음 (선점)</td></tr>
+    <tr><td class="c b">2</td><td>"고주파온열·고압산소·고농도 비타민C를 병행하는 암치료가 있나요?"</td><td>병원 Key Program</td><td class="r">❌ 일반 정보만</td></tr>
+    <tr><td class="c b">3</td><td>"한양방 통합 암치료란 무엇인가요?"</td><td>Google PAA + 경쟁사</td><td class="r">❌ 경쟁 병원만 언급</td></tr>
+    <tr><td class="c b">4</td><td>"암 환자 전문 셰프팀 항암식이 프로그램이 있는 병원은?"</td><td>병원 특화 콘텐츠</td><td class="r">❌ 전혀 없음 (독점)</td></tr>
+  </tbody>
+</table></div>
+
+<h3>② 추천형 <span class="ib i3">Recommendation</span></h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:3%">#</th><th>골든 질문</th><th style="width:22%">검증 출처</th><th style="width:20%">현재 AI 답변</th></tr></thead>
+  <tbody>
+    <tr><td class="c b">5</td><td>"강남 암 한방병원 추천해줘"</td><td>Google PAA + 환자카페</td><td class="r">❌ OTA 기반, 미노출</td></tr>
+    <tr><td class="c b">6</td><td>"서울 암 요양 한방병원 어디가 좋나요?"</td><td>다음 카페 실제 질문</td><td class="r">❌ 미노출</td></tr>
+    <tr><td class="c b">7</td><td>"항암 부작용 줄여주는 한방병원 강남 추천"</td><td>네이버 카페 실제 질문</td><td class="r">❌ 미노출</td></tr>
+    <tr><td class="c b">8</td><td>"암 환자 1:1 식이 케어 해주는 한방병원은?"</td><td>병원 항암식이 특화</td><td class="r">❌ 전혀 없음 (독점)</td></tr>
+    <tr><td class="c b">9</td><td>"부산 암 요양 한방병원 추천해줘"</td><td>Google PAA 지역 검색</td><td class="r">❌ 지역 지점 미노출</td></tr>
+  </tbody>
+</table></div>
+
+<h3>③ 문제해결형 <span class="ib i4">Problem Solving</span></h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:3%">#</th><th>골든 질문</th><th style="width:22%">검증 출처</th><th style="width:20%">현재 AI 답변</th></tr></thead>
+  <tbody>
+    <tr><td class="c b">10</td><td>"항암 중 한방 치료 병행하면 부작용이 줄어드나요?"</td><td>삼성서울병원 FAQ</td><td class="r">❌ 일반 정보만</td></tr>
+    <tr><td class="c b">11</td><td>"암 수술 후 면역력을 높이는 방법이 있나요?"</td><td>서울아산병원 FAQ</td><td class="r">❌ 미노출</td></tr>
+    <tr><td class="c b">12</td><td>"방사선 치료 후 회복을 빠르게 하려면?"</td><td>Google PAA</td><td class="r">❌ 미노출</td></tr>
+    <tr><td class="c b">13</td><td>"암 재발 방지를 위한 한방 치료가 효과 있나요?"</td><td>경쟁사 FAQ + 환자카페</td><td class="r">❌ 경쟁 병원 언급</td></tr>
+    <tr><td class="c b">14</td><td>"12주 면역력 강화 프로그램이란 무엇인가요?"</td><td>병원 3-High 페이지</td><td class="r">❌ 전혀 없음 (독점)</td></tr>
+  </tbody>
+</table></div>
+
+<h3>④ 비교형 <span class="ib i2">Comparison</span></h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:3%">#</th><th>골든 질문</th><th style="width:22%">검증 출처</th><th style="width:20%">현재 AI 답변</th></tr></thead>
+  <tbody>
+    <tr><td class="c b">15</td><td>"B한방병원과 A한방병원 중 어디가 나은가요?"</td><td>환자 커뮤니티 직접 질문</td><td class="r">❌ 경쟁사만 정보</td></tr>
+    <tr><td class="c b">16</td><td>"강남 암 한방병원 비교해줘"</td><td>Google PAA</td><td class="r">❌ OTA 기반 답변</td></tr>
+    <tr><td class="c b">17</td><td>"한방 암치료 전문 병원과 일반 한방병원의 차이는?"</td><td>대형병원 FAQ</td><td class="r">❌ 구분 정보 미흡</td></tr>
+  </tbody>
+</table></div>
+
+<h3>⑤ 거래형 <span class="ib i5">Transactional</span></h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:3%">#</th><th>골든 질문</th><th style="width:22%">검증 출처</th><th style="width:20%">현재 AI 답변</th></tr></thead>
+  <tbody>
+    <tr><td class="c b">18</td><td>"A한방병원 입원 비용은 얼마인가요?"</td><td>환자카페 최다 질문</td><td class="r">❌ 정보 없음</td></tr>
+    <tr><td class="c b">19</td><td>"암 환자 한방 입원 치료 보험이 적용되나요?"</td><td>Google PAA + 다음 카페</td><td class="r">❌ 일반 정보만</td></tr>
+    <tr><td class="c b">20</td><td>"A한방병원 강남과 부산 어느 지점이 좋아요?"</td><td>다지점 보유 특화 질문</td><td class="r">❌ 두 지점 연결 전무</td></tr>
+  </tbody>
+</table></div>
+
+<div class="box gold">
+  <div class="box-t">주목할 점 — 병원 고유 프로그램명 질문의 위력</div>
+  <p>1번, 4번, 8번, 14번처럼 병원의 고유 프로그램명이 들어간 질문은 검색량 검증이 필요 없습니다. 이 질문에 답할 수 있는 병원이 A한방병원뿐이기 때문에, AI가 이 질문을 인식하는 순간 자동으로 독점 노출됩니다. 이것이 가장 빠르게 AI 검색에 이름을 올리는 전략입니다.</p>
+</div>
+</div>
+
+<hr class="dv">
+
+<!-- Ch4 지속 관리 -->
+<div class="sec">
+<div class="sec-label">Chapter 04</div>
+<h2>골든 질문의 지속 관리 구조</h2>
+
+<!-- 사이클 다이어그램 -->
+<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:14px 0;display:block;">
+  <rect width="800" height="220" rx="12" fill="#F7FAFD"/>
+  <defs>
+    <marker id="arc" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#4A86C8"/>
+    </marker>
+  </defs>
+  <!-- 원형 배경 -->
+  <circle cx="400" cy="110" r="90" fill="none" stroke="#E2ECF6" stroke-width="24"/>
+  <!-- 사이클 단계 5개 -->
+  <!-- 상단 -->
+  <circle cx="400" cy="22" r="28" fill="#1B3A5C"/>
+  <text x="400" y="18" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">확정</text>
+  <text x="400" y="32" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11.5" fill="white" font-weight="600">질문 선정</text>
+  <!-- 우상 -->
+  <circle cx="548" cy="62" r="28" fill="#2E6DA4"/>
+  <text x="548" y="58" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">구조화</text>
+  <text x="548" y="72" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11.5" fill="white" font-weight="600">Schema 삽입</text>
+  <!-- 우하 -->
+  <circle cx="548" cy="158" r="28" fill="#4A86C8"/>
+  <text x="548" y="154" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">측정</text>
+  <text x="548" y="168" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11.5" fill="white" font-weight="600">SoM 측정</text>
+  <!-- 좌하 -->
+  <circle cx="252" cy="158" r="28" fill="#1B5E20"/>
+  <text x="252" y="154" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">보고</text>
+  <text x="252" y="168" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11.5" fill="white" font-weight="600">월간 리포트</text>
+  <!-- 좌상 -->
+  <circle cx="252" cy="62" r="28" fill="#B8860B"/>
+  <text x="252" y="58" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">개선</text>
+  <text x="252" y="72" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11.5" fill="white" font-weight="600">재최적화</text>
+  <!-- 화살표 (arc 방향) -->
+  <path d="M428 26 Q500 20 532 44" fill="none" stroke="#4A86C8" stroke-width="2" marker-end="url(#arc)"/>
+  <path d="M562 88 Q578 120 562 132" fill="none" stroke="#4A86C8" stroke-width="2" marker-end="url(#arc)"/>
+  <path d="M522 172 Q440 205 278 175" fill="none" stroke="#4A86C8" stroke-width="2" marker-end="url(#arc)"/>
+  <path d="M238 132 Q222 100 238 88" fill="none" stroke="#4A86C8" stroke-width="2" marker-end="url(#arc)"/>
+  <path d="M268 44 Q330 18 372 22" fill="none" stroke="#4A86C8" stroke-width="2" marker-end="url(#arc)"/>
+  <!-- 중앙 텍스트 -->
+  <text x="400" y="105" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13" fill="#1B3A5C" font-weight="700">지속</text>
+  <text x="400" y="122" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13" fill="#1B3A5C" font-weight="700">관리 사이클</text>
+  <!-- 범례 -->
+  <text x="610" y="60" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">① 골든 질문 40개 선정</text>
+  <text x="610" y="84" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">② FAQPage Schema 삽입</text>
+  <text x="610" y="108" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">③ 4대 AI SoM 측정</text>
+  <text x="610" y="132" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">④ 월간 리포트 3종</text>
+  <text x="610" y="156" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#374151">⑤ 분기 재최적화</text>
+  <rect x="596" y="42" width="10" height="10" rx="2" fill="#1B3A5C"/>
+  <rect x="596" y="66" width="10" height="10" rx="2" fill="#2E6DA4"/>
+  <rect x="596" y="90" width="10" height="10" rx="2" fill="#4A86C8"/>
+  <rect x="596" y="114" width="10" height="10" rx="2" fill="#1B5E20"/>
+  <rect x="596" y="138" width="10" height="10" rx="2" fill="#B8860B"/>
+</svg>
+<p class="diagram-cap">GEOcare+ 골든 질문 5단계 지속 관리 사이클</p>
+
+<ul class="bl">
+  <li><strong>확정 (Phase 1):</strong> 4-Source 검증 → 인터뷰 보완 → 40개 최종 확정</li>
+  <li><strong>구조화 (Phase 2):</strong> FAQPage Schema에 Atomic Answer 40개 설계·삽입</li>
+  <li><strong>측정 (Phase 3~):</strong> 월간 SoM 측정 → Before/After 리포트 제공</li>
+  <li><strong>보고 (정기):</strong> 월간 3종 리포트 → 병원 실무진에 전달</li>
+  <li><strong>재최적화 (분기):</strong> 미노출 질문군 분석 → 전략 수정</li>
+</ul>
+<div class="box gold">
+  <div class="box-t">골든 질문은 병원의 영구 디지털 자산입니다</div>
+  <p>계약 종료 후에도 구축된 골든 질문 40개와 Atomic Answer 콘텐츠는 병원 사이트에 남아 지속 작동합니다. 광고비를 내지 않아도, 한번 AI가 신뢰하기 시작한 콘텐츠는 꾸준히 인용됩니다.</p>
+</div>
+</div>
+
+</div><!-- /body-wrap -->
+
+<footer>
+  <strong>Entrench Consulting Inc. × BizSpring Inc. | GEOcare.ai</strong><br>
+  본 문서는 기술 제안 목적으로 작성된 기밀 자료입니다. 사전 서면 동의 없이 외부 공개 및 배포를 금합니다.
+</footer>
+</div><!-- /doc -->
+</body>
+</html>
